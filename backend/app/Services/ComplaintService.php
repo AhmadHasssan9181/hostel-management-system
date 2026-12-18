@@ -119,7 +119,7 @@ class ComplaintService
             ->get();
 
         $staff = User::query()
-            ->whereIn('role', [Role::Employee->value, Role::Admin->value])
+            ->whereIn('role', [Role::Employee->value])
             ->where('status', UserStatus::Active->value)
             ->get();
 

@@ -31,7 +31,7 @@ G:\hms
 | Layer | Status |
 |---|---|
 | Database schema | Done — 12 domain tables + auth/session tables |
-| Auth & roles | Done — Sanctum tokens, `student` / `employee` / `admin` |
+| Auth & roles | Done — Sanctum tokens, `student` / `employee` |
 | Room allocation & booking | Done — transactional, concurrency-safe |
 | Room swap | Done — approval moves the allocation |
 | Complaints | Done — tickets, priority, photos, assignment, 48 h escalation |
@@ -63,7 +63,6 @@ Demo accounts:
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@hms.test | Admin@1234 |
 | Employee | warden@hms.test | Staff@1234 |
 | Student | student1@hms.test | Student@123 |
 
@@ -80,8 +79,7 @@ The original document had inconsistencies; these decisions are now implemented:
    schema changes.
 2. **Room swap** — was a headline feature with no module or table. Now a full module
    (`room_swap_requests`) with approval that updates both rooms atomically.
-3. **Admin role** — was referenced but missing from the schema. `users.role` now
-   supports `admin`; admin-only routes cover user management and deletions.
+3. **Roles** - simplified to two roles: `employee` (permanent hostel staff with full management access) and `student`. Staff handle user provisioning, deletions and all operational data.
 4. **Missing tables** — added `facilities`, `inventory_items`, `student_requests`,
    `app_notifications`, `room_swap_requests`; complaints gained `priority`,
    `assigned_to`, `photo_path`, `resolved_at`.
@@ -97,6 +95,6 @@ cd backend
 php artisan test
 ```
 
-74 feature tests / 348 assertions cover login, password reset, role guards, bookings,
+73 feature tests / 344 assertions cover login, password reset, role guards, bookings,
 complaints, fees, room swaps, requests, students, blocks, rooms, facilities, inventory,
 user provisioning, document printing, photo uploads and API CRUD.

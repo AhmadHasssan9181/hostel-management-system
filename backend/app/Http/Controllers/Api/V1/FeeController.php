@@ -112,7 +112,6 @@ class FeeController extends Controller
 
     public function destroy(Request $request, Fee $fee): JsonResponse
     {
-        abort_unless($request->user()->isAdmin(), 403, 'Only administrators can delete invoices.');
         abort_if($fee->status === FeeStatus::Paid, 422, 'Paid invoices cannot be deleted.');
 
         $fee->delete();

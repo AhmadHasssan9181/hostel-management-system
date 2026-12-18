@@ -117,7 +117,7 @@
                                     x-on:click="$dispatch('open-modal', 'facility-edit-{{ $facility->id }}')">
                                 Manage
                             </button>
-                            @if (auth()->user()->isAdmin())
+                            @if (auth()->user()->isStaff())
                                 <form method="POST" action="{{ route('facilities.destroy', $facility) }}"
                                       onsubmit="return confirm('Delete {{ $facility->name }}?');">
                                     @csrf

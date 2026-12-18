@@ -10,10 +10,9 @@ enum Role: string
 
     case Student = 'student';
     case Employee = 'employee';
-    case Admin = 'admin';
 
     public function isStaff(): bool
     {
-        return $this === self::Employee || $this === self::Admin;
+        return $this === self::Employee;
     }
 }

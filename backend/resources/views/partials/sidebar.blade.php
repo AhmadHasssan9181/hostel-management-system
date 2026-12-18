@@ -1,8 +1,6 @@
 @php
     $user = auth()->user();
-    $isStudent = $user->isStudent();
-    $isAdmin = $user->isAdmin();
-    $active = fn (string $pattern) => request()->routeIs($pattern) ? 'nav-link-active' : '';
+    $isStudent = $user->isStudent();    $active = fn (string $pattern) => request()->routeIs($pattern) ? 'nav-link-active' : '';
     $unreadCount = $user->appNotifications()->whereNull('read_at')->count();
 @endphp
 
@@ -93,7 +91,7 @@
             <x-icon name="user" class="nav-icon" />
             Profile
         </a>
-        @if ($isAdmin)
+        @if (! $isStudent)
             <a href="{{ route('users.index') }}" class="nav-link {{ $active('users.*') }}">
                 <x-icon name="key" class="nav-icon" />
                 User accounts

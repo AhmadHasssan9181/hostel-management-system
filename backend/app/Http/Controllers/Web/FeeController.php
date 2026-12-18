@@ -137,10 +137,6 @@ class FeeController extends Controller
 
     public function update(Request $request, Fee $fee): RedirectResponse
     {
-        if (in_array($fee->status, [FeeStatus::Paid, FeeStatus::Waived], true) && ! $request->user()->isAdmin()) {
-            return back()->with('error', 'Paid or waived invoices can only be edited by an administrator.');
-        }
-
         $data = $request->validate([
             'type' => ['required', Rule::in(['hostel_fee', 'mess_fee', 'fine', 'security_deposit', 'other'])],
             'period' => ['nullable', 'string', 'max:20'],

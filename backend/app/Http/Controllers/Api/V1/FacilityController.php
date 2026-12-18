@@ -90,7 +90,6 @@ class FacilityController extends Controller
 
     public function destroy(Request $request, Facility $facility): JsonResponse
     {
-        abort_unless($request->user()->isAdmin(), 403, 'Only administrators can delete facilities.');
 
         $facility->delete();
 

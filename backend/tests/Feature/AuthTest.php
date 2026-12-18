@@ -70,7 +70,7 @@ class AuthTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_employees_can_access_staff_routes_but_not_admin_routes(): void
+    public function test_employees_can_access_staff_and_user_management_routes(): void
     {
         $employee = $this->makeUser(Role::Employee);
 
@@ -80,7 +80,7 @@ class AuthTest extends TestCase
 
         $this->actingAs($employee, 'sanctum')
             ->getJson('/api/v1/users')
-            ->assertForbidden();
+            ->assertOk();
     }
 
     public function test_a_user_can_reset_a_forgotten_password(): void

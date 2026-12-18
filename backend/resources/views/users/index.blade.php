@@ -6,7 +6,7 @@
     <x-page-header
         title="User accounts"
         subtitle="Create staff and student accounts, reset access and manage roles."
-        eyebrow="Administration">
+        eyebrow="Staff">
         <button type="button" class="btn btn-primary" x-on:click="$dispatch('open-modal', 'user-create')">
             <x-icon name="plus" class="h-4 w-4" />
             Add user
@@ -16,7 +16,7 @@
     <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <x-stat label="Accounts" :value="$stats['total']" hint="All roles" icon="key" tone="brand" :delay="1" />
         <x-stat label="Students" :value="$stats['students']" hint="Resident accounts" icon="users" tone="sky" :delay="2" />
-        <x-stat label="Staff" :value="$stats['staff']" hint="Employees and admins" icon="user" tone="emerald" :delay="3" />
+        <x-stat label="Staff" :value="$stats['staff']" hint="Hostel employees" icon="user" tone="emerald" :delay="3" />
         <x-stat label="Suspended" :value="$stats['suspended']" hint="Access disabled" icon="alert" tone="rose" :delay="4" />
     </div>
 
@@ -29,7 +29,7 @@
             <label class="label" for="role">Role</label>
             <select id="role" name="role" class="select">
                 <option value="">All roles</option>
-                @foreach (['student', 'employee', 'admin'] as $role)
+                @foreach (['student', 'employee'] as $role)
                     <option value="{{ $role }}" @selected(request('role') === $role)>{{ ucfirst($role) }}</option>
                 @endforeach
             </select>
@@ -130,7 +130,7 @@
                     <div>
                         <label class="label">Role</label>
                         <select name="role" class="select" @disabled(auth()->user()->is($user))>
-                            @foreach (['student', 'employee', 'admin'] as $role)
+                            @foreach (['student', 'employee'] as $role)
                                 <option value="{{ $role }}" @selected($user->role->value === $role)>{{ ucfirst($role) }}</option>
                             @endforeach
                         </select>
@@ -156,7 +156,7 @@
         </x-modal>
     @endforeach
 
-    <x-modal name="user-create" title="Add a user" description="Create a student, employee or administrator account." maxWidth="max-w-xl">
+    <x-modal name="user-create" title="Add a user" description="Create a student or employee account." maxWidth="max-w-xl">
         <form method="POST" action="{{ route('users.store') }}" class="space-y-4" x-data="{ role: 'student' }">
             @csrf
             <div class="grid gap-4 sm:grid-cols-2">
@@ -177,7 +177,6 @@
                     <select name="role" class="select" x-model="role">
                         <option value="student">Student</option>
                         <option value="employee">Employee</option>
-                        <option value="admin">Administrator</option>
                     </select>
                 </div>
                 <div>

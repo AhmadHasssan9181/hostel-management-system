@@ -31,7 +31,6 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = $this->user('System Admin', 'admin@hms.test', Role::Admin, 'Admin@1234', '0300-0000001');
         $warden = $this->user('Shamsa Bano', 'warden@hms.test', Role::Employee, 'Staff@1234', '0300-0000002');
         $clerk = $this->user('Hostel Clerk', 'clerk@hms.test', Role::Employee, 'Staff@1234', '0300-0000003');
 
@@ -302,7 +301,6 @@ class DemoSeeder extends Seeder
         AppNotification::send($warden, 'complaint', 'Urgent complaint pending', 'A plumbing complaint is marked urgent.');
 
         $this->command?->info('Demo data ready.');
-        $this->command?->info('admin@hms.test / Admin@1234');
         $this->command?->info('warden@hms.test / Staff@1234');
         $this->command?->info('student1@hms.test / Student@123');
     }

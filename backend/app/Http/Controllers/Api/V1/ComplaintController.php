@@ -91,7 +91,7 @@ class ComplaintController extends Controller
         $data = $request->validate([
             'assigned_to' => [
                 'required',
-                Rule::exists('users', 'id')->where(fn ($q) => $q->whereIn('role', [Role::Employee->value, Role::Admin->value])
+                Rule::exists('users', 'id')->where(fn ($q) => $q->whereIn('role', [Role::Employee->value])
                     ->where('status', UserStatus::Active->value)),
             ],
         ]);
@@ -116,7 +116,6 @@ class ComplaintController extends Controller
 
     public function destroy(Request $request, Complaint $complaint): JsonResponse
     {
-        abort_unless($request->user()->isAdmin(), 403, 'Only administrators can delete complaints.');
 
         $this->complaints->deletePhoto($complaint);
         $complaint->delete();

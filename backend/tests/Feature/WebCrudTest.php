@@ -129,7 +129,7 @@ class WebCrudTest extends TestCase
     public function test_facilities_crud_and_emergency_broadcast(): void
     {
         $employee = $this->makeUser(Role::Employee);
-        $admin = $this->makeUser(Role::Admin);
+        $admin = $this->makeUser(Role::Employee);
         $student = $this->makeStudent();
 
         $this->actingAs($employee)->post('/facilities', [
@@ -159,16 +159,14 @@ class WebCrudTest extends TestCase
         $this->assertFalse($facility->fresh()->is_visible);
         $this->assertSame('Table tennis and carrom.', $facility->fresh()->description);
 
-        $this->actingAs($employee)->delete('/facilities/'.$facility->id)->assertForbidden();
-
-        $this->actingAs($admin)->delete('/facilities/'.$facility->id)->assertRedirect();
+        $this->actingAs($employee)->delete('/facilities/'.$facility->id)->assertRedirect();
         $this->assertDatabaseMissing('facilities', ['id' => $facility->id]);
     }
 
     public function test_inventory_can_be_stocked_adjusted_and_deleted(): void
     {
         $employee = $this->makeUser(Role::Employee);
-        $admin = $this->makeUser(Role::Admin);
+        $admin = $this->makeUser(Role::Employee);
         $hostel = $this->makeHostel();
 
         $this->actingAs($employee)->post('/inventory', [
@@ -206,7 +204,7 @@ class WebCrudTest extends TestCase
 
     public function test_admin_can_manage_user_accounts(): void
     {
-        $admin = $this->makeUser(Role::Admin, ['email' => 'admin@hms.test']);
+        $admin = $this->makeUser(Role::Employee, ['email' => 'admin@hms.test']);
 
         $this->actingAs($admin)->post('/users', [
             'name' => 'New Warden',
@@ -232,7 +230,7 @@ class WebCrudTest extends TestCase
 
     public function test_admin_can_provision_a_student_account(): void
     {
-        $admin = $this->makeUser(Role::Admin);
+        $admin = $this->makeUser(Role::Employee);
 
         $this->actingAs($admin)->post('/users', [
             'name' => 'Provisioned Student',
@@ -248,18 +246,16 @@ class WebCrudTest extends TestCase
         $this->assertDatabaseHas('student_profiles', ['registration_number' => 'REG-PROV-001']);
     }
 
-    public function test_employee_cannot_manage_users_or_delete_self(): void
+    public function test_employee_cannot_delete_self(): void
     {
         $employee = $this->makeUser(Role::Employee);
-        $admin = $this->makeUser(Role::Admin);
+        $otherEmployee = $this->makeUser(Role::Employee);
 
-        $this->actingAs($employee)->post('/users', [])->assertForbidden();
-
-        $this->actingAs($admin)
-            ->delete('/users/'.$admin->id)
+        $this->actingAs($otherEmployee)
+            ->delete('/users/'.$otherEmployee->id)
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('users', ['id' => $admin->id]);
+        $this->assertDatabaseHas('users', ['id' => $otherEmployee->id]);
     }
 
     public function test_staff_can_update_a_student_record(): void

@@ -57,7 +57,7 @@ class ComplaintController extends Controller
             'isStaff' => $user->isStaff(),
             'staff' => $user->isStaff()
                 ? User::query()
-                    ->whereIn('role', [Role::Employee->value, Role::Admin->value])
+                    ->whereIn('role', [Role::Employee->value])
                     ->where('status', UserStatus::Active->value)
                     ->orderBy('name')
                     ->get(['id', 'name'])
@@ -101,7 +101,7 @@ class ComplaintController extends Controller
             'isStaff' => $request->user()->isStaff(),
             'staff' => $request->user()->isStaff()
                 ? User::query()
-                    ->whereIn('role', [Role::Employee->value, Role::Admin->value])
+                    ->whereIn('role', [Role::Employee->value])
                     ->where('status', UserStatus::Active->value)
                     ->orderBy('name')
                     ->get(['id', 'name'])
@@ -147,7 +147,7 @@ class ComplaintController extends Controller
         $data = $request->validate([
             'assigned_to' => [
                 'required',
-                Rule::exists('users', 'id')->where(fn ($q) => $q->whereIn('role', [Role::Employee->value, Role::Admin->value])
+                Rule::exists('users', 'id')->where(fn ($q) => $q->whereIn('role', [Role::Employee->value])
                     ->where('status', UserStatus::Active->value)),
             ],
         ]);

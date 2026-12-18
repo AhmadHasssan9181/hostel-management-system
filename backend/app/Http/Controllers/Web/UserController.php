@@ -38,7 +38,7 @@ class UserController extends Controller
             'stats' => [
                 'total' => User::count(),
                 'students' => User::where('role', Role::Student->value)->count(),
-                'staff' => User::whereIn('role', [Role::Employee->value, Role::Admin->value])->count(),
+                'staff' => User::whereIn('role', [Role::Employee->value])->count(),
                 'suspended' => User::where('status', UserStatus::Suspended->value)->count(),
             ],
         ]);

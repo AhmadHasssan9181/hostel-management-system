@@ -101,11 +101,6 @@ class User extends Authenticatable
         return $this->role === Role::Employee;
     }
 
-    public function isAdmin(): bool
-    {
-        return $this->role === Role::Admin;
-    }
-
     public function isStaff(): bool
     {
         return $this->role->isStaff();

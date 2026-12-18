@@ -75,21 +75,16 @@
             <span class="h-px flex-1 bg-line"></span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 gap-2">
             <button type="button" x-on:click="email = 'student1@hms.test'; password = 'Student@123'"
                     class="group rounded-xl border border-line bg-surface px-3 py-3 text-left transition hover:border-brand-300 hover:bg-brand-50/40">
                 <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-muted group-hover:text-brand-700 dark:group-hover:text-brand-300">Student</span>
-                <span class="mt-1 block truncate text-[11px] font-medium text-ink">student1</span>
+                <span class="mt-1 block truncate text-[11px] font-medium text-ink">student1@hms.test</span>
             </button>
             <button type="button" x-on:click="email = 'warden@hms.test'; password = 'Staff@1234'"
                     class="group rounded-xl border border-line bg-surface px-3 py-3 text-left transition hover:border-brand-300 hover:bg-brand-50/40">
-                <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-muted group-hover:text-brand-700 dark:group-hover:text-brand-300">Warden</span>
-                <span class="mt-1 block truncate text-[11px] font-medium text-ink">warden</span>
-            </button>
-            <button type="button" x-on:click="email = 'admin@hms.test'; password = 'Admin@1234'"
-                    class="group rounded-xl border border-line bg-surface px-3 py-3 text-left transition hover:border-brand-300 hover:bg-brand-50/40">
-                <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-muted group-hover:text-brand-700 dark:group-hover:text-brand-300">Admin</span>
-                <span class="mt-1 block truncate text-[11px] font-medium text-ink">admin</span>
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-muted group-hover:text-brand-700 dark:group-hover:text-brand-300">Employee</span>
+                <span class="mt-1 block truncate text-[11px] font-medium text-ink">warden@hms.test</span>
             </button>
         </div>
         <p class="mt-2 text-center text-[11px] text-muted">Tap a role to fill the credentials, then sign in.</p>

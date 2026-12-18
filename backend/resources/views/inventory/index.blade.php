@@ -109,7 +109,7 @@
                                             x-on:click="$dispatch('open-modal', 'inventory-edit-{{ $item->id }}')">
                                         Edit
                                     </button>
-                                    @if (auth()->user()->isAdmin())
+                                    @if (auth()->user()->isStaff())
                                         <form method="POST" action="{{ route('inventory.destroy', $item) }}"
                                               onsubmit="return confirm('Delete {{ $item->name }}?');">
                                             @csrf

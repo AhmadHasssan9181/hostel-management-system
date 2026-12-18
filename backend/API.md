@@ -20,7 +20,7 @@ Accept: application/json
 | Created | `201` |
 | Paginated list | `{ "current_page", "data": [...], "total", "last_page", "per_page" }` |
 
-Roles: `student`, `employee`, `admin`. Staff = employee + admin.
+Roles: `student`, `employee`. Staff = employee.
 
 Pagination query params: `page`, `per_page` (max 100). Search: `search`.
 
@@ -76,7 +76,7 @@ POST /auth/login
 
 ---
 
-## 3. Users (admin only)
+## 3. Users (staff)
 
 | Method | Path | Body |
 |---|---|---|
@@ -163,7 +163,7 @@ Requires an approved allocation; one pending swap at a time.
 | POST | `/complaints` | student | multipart: `category, description, priority?, photo?` |
 | POST | `/complaints/{id}/assign` | staff | `assigned_to` (active staff user id) |
 | PATCH | `/complaints/{id}/status` | staff | `status, resolution_note?` |
-| DELETE | `/complaints/{id}` | admin | deletes photo too |
+| DELETE | `/complaints/{id}` | employee | deletes photo too |
 
 - `category`: `plumbing | electrical | wifi | cleanliness | furniture | mess | other`
 - `priority`: `low | normal | high | urgent`
@@ -184,7 +184,7 @@ Requires an approved allocation; one pending swap at a time.
 | POST | `/fees/{id}/pay` | student (owner) | multipart `payment_method?, receipt?` (jpg/png/pdf, 5 MB) |
 | POST | `/fees/{id}/verify` | staff | `approved` (bool), `note?` |
 | POST | `/fees/{id}/waive` | staff | `note?` |
-| DELETE | `/fees/{id}` | admin | paid invoices cannot be deleted |
+| DELETE | `/fees/{id}` | employee | paid invoices cannot be deleted |
 
 - `type`: `hostel_fee | mess_fee | fine | security_deposit | other`
 - `status`: `unpaid → pending_verification → paid` (or `overdue`, `waived`)
@@ -200,7 +200,7 @@ Requires an approved allocation; one pending swap at a time.
 | POST | `/facilities` | staff | `name, type, description?, location?, opens_at?, closes_at?, capacity?, status?, is_visible?` |
 | PATCH | `/facilities/{id}` | staff | same fields, all optional |
 | PATCH | `/facilities/{id}/status` | staff | `status` |
-| DELETE | `/facilities/{id}` | admin | — |
+| DELETE | `/facilities/{id}` | employee | — |
 
 `status`: `operational | maintenance | emergency | closed`.
 Setting **emergency** notifies every active student.
@@ -215,7 +215,7 @@ Setting **emergency** notifies every active student.
 | POST | `/inventory` | staff | `name, quantity, hostel_id?, category?, unit?, threshold?, condition?, notes?` |
 | PATCH | `/inventory/{id}` | staff | same fields |
 | POST | `/inventory/{id}/adjust` | staff | `delta` (non-zero int), `condition?`, `notes?` |
-| DELETE | `/inventory/{id}` | admin | — |
+| DELETE | `/inventory/{id}` | employee | — |
 
 `condition`: `good | damaged | broken | lost`. Response includes `low_stock` flag.
 Hostel blocks, rooms and facilities all expose `image_url` / `image_urls` in responses.

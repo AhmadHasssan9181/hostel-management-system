@@ -103,7 +103,6 @@ class InventoryController extends Controller
 
     public function destroy(Request $request, InventoryItem $item): JsonResponse
     {
-        abort_unless($request->user()->isAdmin(), 403, 'Only administrators can delete inventory items.');
 
         $item->delete();
 

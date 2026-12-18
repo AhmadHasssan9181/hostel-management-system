@@ -37,7 +37,7 @@ after changing CSS or JavaScript.
 
 ### Photos
 
-Room, block and facility photos are fully editable by staff/admins (including replacement uploads). Bookings, invoices, complaints, rooms, students, inventory, facilities and user accounts all have edit screens.
+Room, block and facility photos are fully editable by staff (including replacement uploads). Bookings, invoices, complaints, rooms, students, inventory, facilities and user accounts all have edit screens.
 
 Room, hostel-block and facility photos are served from `public/images` in the seed
 data. Staff can replace any photo from the create/edit forms; uploads are stored on
@@ -48,7 +48,6 @@ deploying.
 
 | Role     | Email               | Password      |
 |----------|---------------------|---------------|
-| Admin    | admin@hms.test      | Admin@1234    |
 | Employee | warden@hms.test     | Staff@1234    |
 | Employee | clerk@hms.test      | Staff@1234    |
 | Student  | student1@hms.test   | Student@123    |
@@ -71,8 +70,8 @@ Full endpoint reference: [`API.md`](API.md).
 
 | Module | Highlights |
 |---|---|
-| Auth & accounts | Login/logout, me, change password, forgot/reset password, profile updates; accounts are provisioned by admins through user management |
-| Users & roles | Admin CRUD for users, role middleware, self-service profile |
+| Auth & accounts | Login/logout, me, change password, forgot/reset password, profile updates; accounts are provisioned by staff through user management |
+| Users & roles | Staff user management, role middleware, self-service profile |
 | Students | Staff directory with filters, full student record, own profile editing |
 | Hostels & rooms | CRUD, bed capacity tracking, `available_beds` computed field, availability filter |
 | Bookings | Student request, staff approve/reject, check-in/check-out, automatic bed release |
@@ -138,7 +137,7 @@ DB_PASSWORD=
 
 ```powershell
 cd backend
-php artisan test          # 74 tests / 348 assertions
+php artisan test          # 73 tests / 344 assertions
 vendor\bin\pint          # code style
 ```
 

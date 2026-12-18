@@ -74,14 +74,14 @@ class WebPagesTest extends TestCase
             $this->get($path)->assertOk();
         }
 
-        $this->get('/users')->assertForbidden();
+        $this->get('/users')->assertOk()->assertSee('User accounts');
     }
 
-    public function test_an_administrator_can_open_user_management(): void
+    public function test_an_employee_can_open_user_management(): void
     {
-        $admin = $this->makeUser(Role::Admin, ['email' => 'admin@hms.test']);
+        $employee = $this->makeUser(Role::Employee, ['email' => 'admin@hms.test']);
 
-        $this->actingAs($admin)->get('/users')->assertOk()->assertSee('User accounts');
+        $this->actingAs($employee)->get('/users')->assertOk()->assertSee('User accounts');
     }
 
     public function test_a_student_can_request_a_room_through_the_web_form(): void

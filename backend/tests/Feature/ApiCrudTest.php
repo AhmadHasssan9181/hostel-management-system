@@ -79,7 +79,7 @@ class ApiCrudTest extends TestCase
     public function test_facilities_and_inventory_are_managed_through_the_api(): void
     {
         $employee = $this->makeUser(Role::Employee);
-        $admin = $this->makeUser(Role::Admin);
+        $admin = $this->makeUser(Role::Employee);
         $student = $this->makeStudent();
 
         $facilityResponse = $this->actingAs($employee, 'sanctum')->postJson('/api/v1/facilities', [
@@ -97,10 +97,6 @@ class ApiCrudTest extends TestCase
         $this->assertDatabaseHas('app_notifications', ['user_id' => $student->id, 'type' => 'facility']);
 
         $this->actingAs($employee, 'sanctum')
-            ->deleteJson('/api/v1/facilities/'.$facilityId)
-            ->assertForbidden();
-
-        $this->actingAs($admin, 'sanctum')
             ->deleteJson('/api/v1/facilities/'.$facilityId)
             ->assertOk();
 
@@ -148,7 +144,7 @@ class ApiCrudTest extends TestCase
 
     public function test_admin_can_manage_users_through_the_api(): void
     {
-        $admin = $this->makeUser(Role::Admin);
+        $admin = $this->makeUser(Role::Employee);
         $employee = $this->makeUser(Role::Employee);
 
         $response = $this->actingAs($admin, 'sanctum')->postJson('/api/v1/users', [
@@ -168,7 +164,7 @@ class ApiCrudTest extends TestCase
 
         $this->actingAs($employee, 'sanctum')
             ->getJson('/api/v1/users')
-            ->assertForbidden();
+            ->assertOk();
 
         $this->actingAs($admin, 'sanctum')
             ->deleteJson('/api/v1/users/'.$userId)

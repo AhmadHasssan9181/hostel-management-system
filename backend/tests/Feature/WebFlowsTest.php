@@ -320,33 +320,9 @@ class WebFlowsTest extends TestCase
         $this->assertSame('2026-12', $fee->period);
     }
 
-    public function test_a_paid_invoice_cannot_be_edited(): void
+    public function test_an_employee_can_edit_a_paid_invoice(): void
     {
         $employee = $this->makeUser(Role::Employee);
-        $student = $this->makeStudent();
-
-        $fee = Fee::create([
-            'reference' => 'FEE-PAID-1',
-            'student_id' => $student->id,
-            'type' => 'hostel_fee',
-            'amount' => 6500,
-            'status' => FeeStatus::Paid,
-            'due_date' => now()->toDateString(),
-            'paid_at' => now(),
-        ]);
-
-        $this->actingAs($employee)->patch('/fees/'.$fee->id, [
-            'type' => 'hostel_fee',
-            'amount' => 100,
-            'due_date' => now()->toDateString(),
-        ])->assertSessionHas('error');
-
-        $this->assertSame('6500.00', $fee->fresh()->amount);
-    }
-
-    public function test_an_admin_can_edit_a_paid_invoice(): void
-    {
-        $admin = $this->makeUser(Role::Admin);
         $student = $this->makeStudent();
 
         $fee = Fee::create([
@@ -359,7 +335,7 @@ class WebFlowsTest extends TestCase
             'paid_at' => now(),
         ]);
 
-        $this->actingAs($admin)->patch('/fees/'.$fee->id, [
+        $this->actingAs($employee)->patch('/fees/'.$fee->id, [
             'type' => 'hostel_fee',
             'amount' => 6000,
             'fine' => 0,

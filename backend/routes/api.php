@@ -91,10 +91,10 @@ Route::prefix('v1')->group(function () {
 
         /*
         |--------------------------------------------------------------------------
-        | Staff (employee + admin)
+        | Staff (employees)
         |--------------------------------------------------------------------------
         */
-        Route::middleware('role:employee,admin')->group(function () {
+        Route::middleware('role:employee')->group(function () {
             Route::get('students', [StudentController::class, 'index']);
             Route::get('students/{student}', [StudentController::class, 'show']);
             Route::patch('students/{student}', [StudentController::class, 'update']);
@@ -137,10 +137,10 @@ Route::prefix('v1')->group(function () {
 
         /*
         |--------------------------------------------------------------------------
-        | Admin only
+        | User & data management
         |--------------------------------------------------------------------------
         */
-        Route::middleware('role:admin')->group(function () {
+        Route::middleware('role:employee')->group(function () {
             Route::get('users', [UserController::class, 'index']);
             Route::post('users', [UserController::class, 'store']);
             Route::get('users/{user}', [UserController::class, 'show']);

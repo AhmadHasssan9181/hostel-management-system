@@ -81,7 +81,7 @@ Route::middleware('auth')->group(function () {
     | Staff actions
     |--------------------------------------------------------------------------
     */
-    Route::middleware('webrole:employee,admin')->group(function () {
+    Route::middleware('webrole:employee')->group(function () {
         Route::get('students', [StudentController::class, 'index'])->name('students.index');
         Route::get('students/{student}', [StudentController::class, 'show'])->name('students.show');
         Route::patch('students/{student}', [StudentController::class, 'update'])->name('students.update');
@@ -128,10 +128,10 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Admin only
+    | User & data management
     |--------------------------------------------------------------------------
     */
-    Route::middleware('webrole:admin')->group(function () {
+    Route::middleware('webrole:employee')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::post('users', [UserController::class, 'store'])->name('users.store');
         Route::patch('users/{user}', [UserController::class, 'update'])->name('users.update');
