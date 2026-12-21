@@ -16,8 +16,11 @@
         })();
     </script>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    @fonts
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-layer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/hms.css') }}">
+    <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+    <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
 <body class="min-h-screen bg-canvas font-sans text-ink antialiased" x-data="{ sidebar: false }">
 

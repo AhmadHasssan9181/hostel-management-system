@@ -3,30 +3,35 @@
 Laravel 13 + PHP 8.3 web application implementing the FYP proposal
 (`HMS_fyp (1).pdf`): rooms, bookings, room swaps, complaints, fees, facilities,
 inventory, student records, requests and notifications — with a light-themed
-Blade frontend and a versioned JSON API.
+HTML/CSS/JavaScript + Bootstrap frontend and a versioned JSON API.
 
-- **Framework:** Laravel 13.40 / PHP 8.3.36
+- **Backend:** PHP 8.3 + Laravel 13.40
+- **Frontend:** HTML, CSS, JavaScript + Bootstrap 5 (static assets in `public/`)
+- **Database:** MySQL (MariaDB 10.4+ compatible), database `hms`
+- **Server:** Apache 2.4 (XAMPP / WAMP), document root `backend/public`
 - **Auth:** session auth for the web app, Sanctum bearer tokens for the API
-- **DB:** SQLite for local dev, MySQL-ready migrations
-- **Frontend:** Blade + Tailwind 4 + Alpine.js (compiled with Vite)
 - **Theme:** light + dark, persisted switch, custom SVG illustrations
-- **Tests:** 68 feature tests, `php artisan test`
+- **Tests:** 73 feature tests, `php artisan test`
 
-## Quick start
+## Quick start (Apache + MySQL)
+
+1. Start **Apache** and **MySQL** from the XAMPP/WAMP control panel.
+2. Point Apache's document root to `backend/public`.
+3. Create a MySQL database named `hms` and run the setup once:
 
 ```powershell
 cd backend
-npm install
-npm run build
+php artisan storage:link
 php artisan migrate:fresh --seed
-php artisan serve
 ```
 
-Web app: `http://127.0.0.1:8000/login`
-API root: `http://127.0.0.1:8000/api/v1`
+Open `http://localhost:8080/login` (or your Apache port).
 
-The frontend assets are prebuilt in `public/build`; rerun `npm run build` only
-after changing CSS or JavaScript.
+Web app: `http://localhost:8080/login`
+API root: `http://localhost:8080/api/v1`
+
+Frontend assets are plain CSS/JS served from `public/css`, `public/js` and
+`public/vendor/bootstrap` — there is no Node/npm build step.
 
 ### Printable documents
 
@@ -115,12 +120,10 @@ On a server, add the standard cron entry:
 * * * * * cd /path/to/backend && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-## Switching to MySQL
+## Database (MySQL)
 
-SQLite is the default for zero-setup development. The migrations are portable:
-
-1. Create a database named `hms` in MySQL (XAMPP/WAMP phpMyAdmin).
-2. In `backend/.env` replace the SQLite block with:
+The application uses MySQL (MariaDB 10.4+ works identically). The connection is
+already configured in `backend/.env`:
 
 ```dotenv
 DB_CONNECTION=mysql
@@ -131,9 +134,26 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-3. Run `php artisan migrate:fresh --seed`.
+Setup / reset:
+
+1. Start MySQL (XAMPP/WAMP control panel).
+2. Create the database: `CREATE DATABASE hms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` (or import `backend/database/hms.sql`).
+3. Run `php artisan migrate:fresh --seed` for a clean seeded database.
+
+### Frontend assets
+
+Bootstrap 5, the compiled HMS stylesheet, fonts and page JavaScript live directly in
+`backend/public/css`, `backend/public/js` and `backend/public/vendor/bootstrap` — no
+Node.js, npm or bundler is required.
 
 ## Tests
+
+Tests use a dedicated MySQL database `hms_testing` (configured in `phpunit.xml`).
+Create it once in MySQL:
+
+```sql
+CREATE DATABASE hms_testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
 ```powershell
 cd backend

@@ -41,24 +41,26 @@ G:\hms
 | Student requests | Done — leave / room change / facility |
 | Notifications | Done — in-app feed |
 | Dashboard | Done — role-aware statistics |
-| Web frontend | Done — Blade + Tailwind, light theme, responsive |
+| Web frontend | Done - HTML/CSS/JavaScript + Bootstrap 5, light + dark theme, responsive |
 | Printable documents | Done — fee vouchers (3 copies), batch vouchers, receipts, allocation slips, complaint tickets |
 | Mobile app | Future work |
 
 ## Run it
 
+The project follows the proposal stack: **PHP 8.3 + Laravel**, **MySQL**, **Apache (XAMPP/WAMP)**, frontend **HTML/CSS/JavaScript + Bootstrap 5**.
+
+1. Start **Apache** and **MySQL** from the XAMPP/WAMP control panel.
+2. Create a MySQL database named hms (phpMyAdmin or CREATE DATABASE hms;).
+3. Point Apache's document root to `backend/public`.
+4. From `backend` run:
+
 ```powershell
-cd backend
-npm install
-npm run build
+php artisan storage:link
 php artisan migrate:fresh --seed
-php artisan serve
 ```
 
-Open `http://127.0.0.1:8000` and sign in with one of the demo accounts below.
-The compiled frontend assets live in `public/build`, so `npm run build` only needs
-to run again after CSS or JavaScript changes.
-
+Open `http://localhost:8080` (Apache port) or your configured virtual host.
+Bootstrap, CSS, JS and fonts are static assets in `backend/public` - no npm build is needed.
 Demo accounts:
 
 | Role | Email | Password |
